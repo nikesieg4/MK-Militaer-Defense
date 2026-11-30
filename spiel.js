@@ -1524,7 +1524,11 @@ const VERSION = '2026-11-20-19';   // bei jedem Update hochzählen (auch in inde
   window.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { S.platzieren = null; S.wahl = null; oberflaeche(); } });
 
   // ---------- Overlays ----------
-  function overlay(html, voll) { const o = $('overlayInhalt'); o.className = voll ? 'karte voll' : 'karte'; o.innerHTML = html; $('overlay').style.display = 'flex'; }
+  function overlay(html, voll) {
+    const o = $('overlayInhalt'); o.className = voll ? 'karte voll' : 'karte'; o.innerHTML = html; $('overlay').style.display = 'flex';
+    // Maiskolbisoft-Konto (Anmelden / Name) auf dem Kampagnen-Bildschirm
+    const k = $('mksKonto'); if (k && window.MKS) window.MKS.knopf(k);
+  }
   function overlayZu() { $('overlay').style.display = 'none'; }
   const SCHLOSS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   const KORN_ALT = '<svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="11" cy="12" rx="6" ry="10" fill="#E8C766" stroke="#7A5A10" stroke-width="1.4"/><path d="M8 6v13M11 3v18M14 6v13" stroke="#C9A227" stroke-width="1.2"/><path d="M5 25Q4 15 8 9M17 25Q18 15 14 9" stroke="#2E9E4F" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
@@ -1628,7 +1632,7 @@ const VERSION = '2026-11-20-19';   // bei jedem Update hochzählen (auch in inde
     const k = L[kWahl], z = zustand(kWahl), st = P.sterne[k.id] || 0;
     const gesamtSterne = Object.values(P.sterne).reduce((a, b) => a + b, 0), gewonnen = Object.keys(P.sterne).length;
     overlay(`<div style="position:absolute;left:40px;top:28px;display:flex;flex-direction:column;gap:4px"><div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E8C766">Kampagne · Bir Tawil</div>
-        <h1 style="margin:0;font-size:34px;line-height:1">Verteidige die Bundesländer</h1><span style="font-size:14px;color:#E7D4D6">Jeder Sieg schaltet die nächste Karte frei.</span></div>
+        <h1 style="margin:0;font-size:34px;line-height:1">Verteidige die Bundesländer</h1><div style="display:flex;align-items:center;gap:14px"><span style="font-size:14px;color:#E7D4D6">Jeder Sieg schaltet die nächste Karte frei.</span><span id="mksKonto"></span></div></div>
       <div style="position:absolute;left:520px;top:28px;display:flex;gap:8px;align-items:center">${stufeChip()}${vorratChip()}<button type="button" class="rand" id="zumTech" style="height:58px;padding:0 16px">Techbaum</button><button type="button" class="rand" id="zuEinst" aria-label="Einstellungen" style="height:58px;width:58px;font-size:24px">⚙</button></div>
       <div style="position:absolute;left:20px;top:140px;width:1020px;height:360px;border-radius:16px;background:#2B0509;border:1px solid #5A2A30;overflow:hidden">${svg}${marker}</div>
       <div style="position:absolute;left:20px;top:516px;width:1020px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px">${karten}</div>

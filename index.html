@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<!-- Maiskolbisoft: Intro zuerst, dann das gemeinsame Konto -->
+<script src="https://maiskolbisoft.nikesieg0.workers.dev/intro.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Maiskolbistan Militär-Defense</title>
 <meta name="description" content="Tower Defense der Republik Maiskolbistan: Verteidige 7 Karten mit Ranger, Scharfschütze und Logistik-Depot – mit Boss, Techbaum und Freeplay. Kostenlos im Browser.">
@@ -128,6 +130,19 @@ button{touch-action:manipulation}#feld{touch-action:none}
   <div id="toast" role="status" aria-live="polite" style="position:absolute;left:570px;top:96px;transform:translateX(-50%);display:none;z-index:5;background:#2B0509;border:2px solid #C9A227;border-radius:12px;padding:12px 20px;font-weight:800;font-size:17px;color:#E8C766;white-space:nowrap"></div>
   <div id="overlay"><div class="karte" id="overlayInhalt"></div></div>
 </div>
-<script src="spiel.js?v=2026-11-20-19"></script>
+<script src="https://maiskolbisoft.nikesieg0.workers.dev/konto.js"></script>
+<script>
+  // Fortschritt (Karten, Sterne, Verdienstorden, Techbaum) im Maiskolbisoft-Konto speichern – vor dem Spielstart
+  if (window.MKS) MKS.synchron({
+    spiel: 'militaer-defense',
+    schluessel: ['mkd-fortschritt-1'],
+    // Noch kein echter Fortschritt (frisch gestartet)? Dann ohne Rückfrage den Stand aus dem Konto nehmen
+    istLeer: function (w) {
+      var s = JSON.parse(w['mkd-fortschritt-1'] || 'null'); var d = s && (s.daten || s);
+      return !d || (!d.xp && !d.orden && !Object.keys(d.sterne || {}).length && !Object.keys(d.laeufe || {}).length);
+    }
+  });
+</script>
+<script src="spiel.js?v=2026-11-30-1"></script>
 </body>
 </html>
